@@ -16,6 +16,14 @@
 - Fix a build failure on Windows with Rust \>= 1.100, and a crash on
   x86_64 Windows with Rust \>= 1.101 and Rtools45.
 
+- Update the savvy framework to 0.11.0, which fixes a bug that values
+  could be garbage-collected while the result is being constructed.
+
+- Update the lyon crate to 1.0.19. Its curve flattening algorithm has
+  changed, so the number and the positions of the points on curves can
+  differ from the previous versions. The result is still within the
+  specified `tolerance`.
+
 ## string2path 0.3.1
 
 CRAN release: 2026-04-15

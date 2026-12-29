@@ -38,6 +38,8 @@
 <li><p>On Windows, the installation now stops early with an error message if cargo is unavailable or too old, or if the Rust target that R needs is not installed.</p></li>
 <li><p>The dependency Rust crates are no longer bundled in the package. Building from source now requires an internet connection to download the crates.</p></li>
 <li><p>Fix a build failure on Windows with Rust &gt;= 1.100, and a crash on x86_64 Windows with Rust &gt;= 1.101 and Rtools45.</p></li>
+<li><p>Update the savvy framework to 0.11.0, which fixes a bug that values could be garbage-collected while the result is being constructed.</p></li>
+<li><p>Update the lyon crate to 1.0.19. Its curve flattening algorithm has changed, so the number and the positions of the points on curves can differ from the previous versions. The result is still within the specified <code>tolerance</code>.</p></li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.1" id="string2path-031">string2path 0.3.1<a class="anchor" aria-label="anchor" href="#string2path-031"></a></h2><p class="text-muted">CRAN release: 2026-04-15</p>

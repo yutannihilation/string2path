@@ -98,19 +98,19 @@ package version 0.3.1.9000,
     linebender_resource_handle (version 0.1.1):
 
 
-    lyon (version 1.0.1):
+    lyon (version 1.0.19):
       Nicolas Silva
 
-    lyon_algorithms (version 1.0.5):
+    lyon_algorithms (version 1.0.22):
       Nicolas Silva
 
-    lyon_geom (version 1.0.6):
+    lyon_geom (version 1.0.20):
       Nicolas Silva
 
-    lyon_path (version 1.0.7):
+    lyon_path (version 1.0.19):
       Nicolas Silva
 
-    lyon_tessellation (version 1.0.15):
+    lyon_tessellation (version 1.0.23):
       Nicolas Silva
 
     memchr (version 2.8.0):
@@ -165,16 +165,16 @@ package version 0.3.1.9000,
     roxmltree (version 0.21.1):
       Yevhenii Reizner
 
-    savvy (version 0.10.0):
+    savvy (version 0.11.0):
       Hiroaki Yutani
 
-    savvy-bindgen (version 0.10.0):
+    savvy-bindgen (version 0.11.0):
       Hiroaki Yutani
 
-    savvy-ffi (version 0.10.0):
+    savvy-ffi (version 0.11.0):
       Hiroaki Yutani
 
-    savvy-macro (version 0.10.0):
+    savvy-macro (version 0.11.0):
       Hiroaki Yutani
 
     shlex (version 1.3.0):
@@ -192,6 +192,9 @@ package version 0.3.1.9000,
       The Servo Project Developers
 
     syn (version 2.0.103):
+      David Tolnay
+
+    syn (version 3.0.12):
       David Tolnay
 
     unicode-ident (version 1.0.18):
