@@ -15,7 +15,7 @@ $(SHLIB): $(STATLIB)
 $(STATLIB):
 	mkdir -p $(LIBDIR)/libgcc_mock && touch $(LIBDIR)/libgcc_mock/libgcc_eh.a
 
-	@BEFORE_CARGO_BUILD@ cd ./rust && cargo build --jobs 1 --target $(TARGET) --lib --release
+	@BEFORE_CARGO_BUILD@ cd ./rust && cargo build --target $(TARGET) --lib --release
 
 clean_intermediate: $(SHLIB)
 	rm -Rf $(STATLIB)

@@ -17,7 +17,7 @@ $(STATLIB):
 	export CC="$(CC)" && \
 	export CFLAGS="$(CFLAGS) -fno-lto" && \
 	if [ "$(TARGET)" != "wasm32-unknown-emscripten" ]; then \
-	  @BEFORE_CARGO_BUILD@ cd ./rust && cargo build --jobs 1 --lib --release; \
+	  @BEFORE_CARGO_BUILD@ cd ./rust && cargo build --lib --release; \
 	else \
 	  export CARGO_PROFILE_RELEASE_PANIC="abort" && \
 	  export RUSTFLAGS="$(RUSTFLAGS) -Zdefault-visibility=hidden" && \
