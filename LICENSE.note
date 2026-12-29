@@ -91,7 +91,7 @@ License: Apache-2.0 OR MIT
 ------------------------------
 
 Name:    hashbrown
-Authors: Amanieu d'Antras
+Authors: 
 License: MIT OR Apache-2.0
 
 ------------------------------
@@ -264,12 +264,6 @@ License: MIT OR Apache-2.0
 
 ------------------------------
 
-Name:    read-fonts
-Authors: 
-License: MIT OR Apache-2.0
-
-------------------------------
-
 Name:    roxmltree
 Authors: Yevhenii Reizner
 License: MIT OR Apache-2.0
@@ -318,6 +312,12 @@ License: MIT OR Apache-2.0
 
 ------------------------------
 
+Name:    stable_deref_trait
+Authors: Robert Grosse
+License: MIT OR Apache-2.0
+
+------------------------------
+
 Name:    syn
 Authors: David Tolnay
 License: MIT OR Apache-2.0
@@ -327,6 +327,12 @@ License: MIT OR Apache-2.0
 Name:    syn
 Authors: David Tolnay
 License: MIT OR Apache-2.0
+
+------------------------------
+
+Name:    synstructure
+Authors: Nika Layzell
+License: MIT
 
 ------------------------------
 
@@ -405,3 +411,27 @@ License: MIT OR Apache-2.0
 Name:    yeslogic-fontconfig-sys
 Authors: Austin Bonander, The Servo Project Developers, YesLogic Pty. Ltd.
 License: MIT
+
+------------------------------
+
+Name:    yoke
+Authors: Manish Goregaokar
+License: Unicode-3.0
+
+------------------------------
+
+Name:    yoke-derive
+Authors: Manish Goregaokar
+License: Unicode-3.0
+
+------------------------------
+
+Name:    zerofrom
+Authors: The ICU4X Project Developers
+License: Unicode-3.0
+
+------------------------------
+
+Name:    zerofrom-derive
+Authors: Manish Goregaokar
+License: Unicode-3.0
