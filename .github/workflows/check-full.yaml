@@ -42,6 +42,12 @@ jobs:
           rtools-version: ${{ matrix.config.rtools-version }}
           use-public-rspm: true
 
+      # setup-r skips this on Intel macOS, but R CMD check warns without it.
+      # `install-macos-utils: true` would also build ghostscript etc. from source.
+      - name: Install checkbashisms
+        if: runner.os == 'macOS' && runner.arch == 'X64'
+        run: brew install checkbashisms
+
       - uses: r-lib/actions/setup-pandoc@v2
 
       - uses: r-lib/actions/setup-r-dependencies@v2
