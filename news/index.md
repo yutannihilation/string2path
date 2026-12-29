@@ -5,6 +5,10 @@
 - Support ARM64 Windows
   ([\#212](https://github.com/yutannihilation/string2path/issues/212)).
 
+- On Windows, the installation now stops early with an error message if
+  cargo is unavailable or too old, or if the Rust target that R needs is
+  not installed.
+
 - The dependency Rust crates are no longer bundled in the package.
   Building from source now requires an internet connection to download
   the crates.
