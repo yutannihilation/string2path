@@ -18,6 +18,9 @@ jobs:
         config:
           - { os: "windows-latest", r: "release", rust: "stable-msvc" }
           - { os: "windows-11-arm", r: "release", rust: "stable-msvc", rust_target: "aarch64-pc-windows-gnullvm"}
+          # cf. https://github.com/yutannihilation/savvy/issues/510
+          - { os: "windows-latest", r: "release", rust: "1.100-x86_64-pc-windows-gnu" }
+          - { os: "windows-latest", r: "release", rust: "stable-x86_64-pc-windows-gnu" }
           - { os: "macOS-latest",   r: "release", rust: "stable" }
           - { os: "macos-15-intel", r: "release", rust: "stable" }
           - { os: "ubuntu-latest",  r: "release", rust: "stable" }

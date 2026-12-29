@@ -5,6 +5,9 @@
 * The dependency Rust crates are no longer bundled in the package. Building from
   source now requires an internet connection to download the crates.
 
+* Fix a build failure on Windows with Rust >= 1.100, and a crash on x86_64
+  Windows with Rust >= 1.101 and Rtools45.
+
 # string2path 0.3.1
 
 * Fix Intel macOS build (#209).
