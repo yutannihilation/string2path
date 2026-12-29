@@ -14,6 +14,10 @@
 * Update the savvy framework to 0.11.0, which fixes a bug that values could be
   garbage-collected while the result is being constructed.
 
+* Update the lyon crate to 1.0.19. Its curve flattening algorithm has changed, so
+  the number and the positions of the points on curves can differ from the
+  previous versions. The result is still within the specified `tolerance`.
+
 # string2path 0.3.1
 
 * Fix Intel macOS build (#209).

@@ -69,19 +69,19 @@ libm (version 0.2.15):
 linebender_resource_handle (version 0.1.1):
   
 
-lyon (version 1.0.1):
+lyon (version 1.0.19):
   Nicolas Silva
 
-lyon_algorithms (version 1.0.5):
+lyon_algorithms (version 1.0.22):
   Nicolas Silva
 
-lyon_geom (version 1.0.6):
+lyon_geom (version 1.0.20):
   Nicolas Silva
 
-lyon_path (version 1.0.7):
+lyon_path (version 1.0.19):
   Nicolas Silva
 
-lyon_tessellation (version 1.0.15):
+lyon_tessellation (version 1.0.23):
   Nicolas Silva
 
 memchr (version 2.8.0):
