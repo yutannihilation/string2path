@@ -13,7 +13,6 @@
 ^src/.cargo$
 ^src/rust/.cargo$
 ^src/rust/.vscode$
-^src/rust/vendor$
 ^src/rust/target$
 ^src/Makevars.win$
 ^src/Makevars$
