@@ -3,7 +3,7 @@ name = "string2path"
 version = "0.2.0"
 edition = "2024"
 
-rust-version = "1.88"
+rust-version = "1.96"
 
 [lib]
 crate-type = ["staticlib", "lib"]
@@ -17,7 +17,7 @@ panic = "abort"
 
 [dependencies]
 savvy = "0.11.0"
-fontique = "0.8"
-skrifa = "0.42"
+fontique = "0.14"
+skrifa = "0.50"
 lyon = "1.0"
 i_overlay = "4.5.1"
