@@ -1,6 +1,3 @@
-# Variables used for tweaking Makevars
-BEFORE_CARGO_BUILD=''
-
 # Check the Rust installation, and abort if not available
 "${R_HOME}/bin${R_ARCH_BIN}/Rscript.exe" "./tools/configure.R"
 
@@ -17,13 +14,73 @@ fi
 echo "using Rust package manager: '$(cargo --version)'"
 echo "using Rust compiler: '$(rustc --version)'"
 
-# To address the change of the toolchain on R 4.2
-BEFORE_CARGO_BUILD="${BEFORE_CARGO_BUILD}"' export CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER="$(CARGO_LINKER)" \&\&'
-BEFORE_CARGO_BUILD="${BEFORE_CARGO_BUILD}"' export LIBRARY_PATH="$${LIBRARY_PATH};$(CURDIR)/$(LIBDIR)/libgcc_mock" \&\&'
+# By default, nothing is added to the link of the DLL, and cargo uses Rtools'
+# gcc to link proc macros and build scripts. Rtools doesn't have gcc in the
+# name that cargo expects, so this needs to be specified explicitly.
+LINK_FLAGS=""
+CARGO_LINKER="x86_64-w64-mingw32.static.posix-gcc.exe"
+
+# When the GNU toolchain is used (i.e. on CRAN), -lgcc_eh is specified for
+# building proc-macro2, but Rtools doesn't contain libgcc_eh. This isn't used
+# in actual, but we need this tweak to please the compiler.
+GCC_MOCK='mkdir -p $(LIBDIR)/libgcc_mock && touch $(LIBDIR)/libgcc_mock/libgcc_eh.a && export LIBRARY_PATH="$${LIBRARY_PATH};$(CURDIR)/$(LIBDIR)/libgcc_mock" &&'
+
+# Rust >= 1.101 doesn't work with GNU ld < 2.44 (e.g. the one of Rtools45). In
+# this case, use the linkers bundled with Rust. See the R script for the details.
+CC="$("${R_HOME}/bin${R_ARCH_BIN}/R" CMD config CC)"
+"${R_HOME}/bin${R_ARCH_BIN}/Rscript" --vanilla tools/needs-rust-linker.R "${TARGET}" "${CC}"
+
+case $? in
+  0) USE_RUST_LINKER=true ;;
+  10) USE_RUST_LINKER=false ;;
+  *)
+    echo "-------------- ERROR: CONFIGURATION FAILED --------------------"
+    echo ""
+    echo "Failed to run tools/needs-rust-linker.R, which checks if the"
+    echo "linker of Rtools can be used with this version of Rust."
+    echo ""
+    echo "---------------------------------------------------------------"
+
+    exit 1
+    ;;
+esac
+
+if [ "${USE_RUST_LINKER}" = "true" ]; then
+  # Run rustc in src/rust/, where cargo is invoked from, because rustup can
+  # choose a different toolchain depending on the directory.
+  RUST_HOST="$(cd src/rust && rustc --print host-tuple)"
+  RUST_SYSROOT="$(cd src/rust && rustc --print sysroot | tr '\\' '/')"
+  RUST_BIN_DIR="${RUST_SYSROOT}/lib/rustlib/${RUST_HOST}/bin"
+
+  echo "using the LLD bundled with Rust, as GNU ld is too old"
+
+  # The package's DLL is linked by Rtools' gcc as usual, but gcc calls LLD
+  # instead of its own ld. LLD is a part of the rustc component, so it's always
+  # there if Rust is an official build (e.g. installed via rustup).
+  LINK_FLAGS="-fuse-ld=lld \"-B${RUST_BIN_DIR}/gcc-ld\""
+
+  # If rustc itself is the windows-gnu build, proc macros and build scripts have
+  # the same problem, so let cargo use the gcc bundled with Rust to link them.
+  RUST_GCC="${RUST_BIN_DIR}/self-contained/x86_64-w64-mingw32-gcc.exe"
+  if [ "${RUST_HOST}" = "${TARGET}" ] && [ -f "${RUST_GCC}" ]; then
+    CARGO_LINKER="${RUST_GCC}"
+
+    # We don't hit the "-lgcc_eh" problems with LLD
+    GCC_MOCK=""
+  fi
+fi
+
+# Escape the characters that are special in the replacement of sed, as these
+# can be contained in a path.
+escape() {
+  printf '%s' "$1" | sed 's/[\\&|]/\\&/g'
+}
 
 sed \
   -e "s|@TARGET@|${TARGET}|" \
-  -e "s|@BEFORE_CARGO_BUILD@|${BEFORE_CARGO_BUILD}|" \
+  -e "s|@LINK_FLAGS@|$(escape "${LINK_FLAGS}")|" \
+  -e "s|@CARGO_LINKER@|$(escape "${CARGO_LINKER}")|" \
+  -e "s|@GCC_MOCK@|$(escape "${GCC_MOCK}")|" \
   src/Makevars.win.in > src/Makevars.win
 
 # Uncomment this to debug

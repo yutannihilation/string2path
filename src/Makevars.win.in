@@ -1,11 +1,11 @@
 TARGET = @TARGET@
 
-# Rtools42 doesn't have the linker in the location that cargo expects, so we
-# need to overwrite it via configuration.
-CARGO_LINKER = x86_64-w64-mingw32.static.posix-gcc.exe
+# The linker that cargo uses for proc macros and build scripts. This and the
+# linker flags at the head of PKG_LIBS are filled in by configure.win.
+CARGO_LINKER = @CARGO_LINKER@
 
 LIBDIR = ./rust/target/$(TARGET)/release
-PKG_LIBS = -L$(LIBDIR) -lstring2path -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll
+PKG_LIBS = @LINK_FLAGS@ -L$(LIBDIR) -lstring2path -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lsynchronization
 STATLIB = $(LIBDIR)/libstring2path.a
 
 all: $(SHLIB) clean_intermediate
@@ -13,9 +13,9 @@ all: $(SHLIB) clean_intermediate
 $(SHLIB): $(STATLIB)
 
 $(STATLIB):
-	mkdir -p $(LIBDIR)/libgcc_mock && touch $(LIBDIR)/libgcc_mock/libgcc_eh.a
-
-	@BEFORE_CARGO_BUILD@ cd ./rust && cargo build --target $(TARGET) --lib --release
+	export CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER="$(CARGO_LINKER)" && \
+	  @GCC_MOCK@ \
+	  cd ./rust && cargo build --target $(TARGET) --lib --release
 
 clean_intermediate: $(SHLIB)
 	rm -Rf $(STATLIB)
