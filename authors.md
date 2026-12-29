@@ -125,6 +125,9 @@ package version 0.3.1.9000,
     num-traits (version 0.2.19):
       The Rust Project Developers
 
+    objc2 (version 0.6.4):
+      Mads Marquart
+
     objc2-core-foundation (version 0.3.2):
 
 
@@ -136,9 +139,6 @@ package version 0.3.1.9000,
 
     objc2-foundation (version 0.3.2):
 
-
-    objc2 (version 0.6.4):
-      Mads Marquart
 
     once_cell (version 1.21.3):
       Aleksey Kladov
@@ -165,6 +165,9 @@ package version 0.3.1.9000,
     roxmltree (version 0.21.1):
       Yevhenii Reizner
 
+    savvy (version 0.10.0):
+      Hiroaki Yutani
+
     savvy-bindgen (version 0.10.0):
       Hiroaki Yutani
 
@@ -172,9 +175,6 @@ package version 0.3.1.9000,
       Hiroaki Yutani
 
     savvy-macro (version 0.10.0):
-      Hiroaki Yutani
-
-    savvy (version 0.10.0):
       Hiroaki Yutani
 
     shlex (version 1.3.0):
@@ -196,6 +196,9 @@ package version 0.3.1.9000,
 
     unicode-ident (version 1.0.18):
       David Tolnay
+
+    windows (version 0.62.2):
+
 
     windows-collections (version 0.3.2):
 
@@ -225,9 +228,6 @@ package version 0.3.1.9000,
 
 
     windows-threading (version 0.2.1):
-
-
-    windows (version 0.62.2):
 
 
     yeslogic-fontconfig-sys (version 6.0.0):

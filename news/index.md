@@ -5,6 +5,10 @@
 - Support ARM64 Windows
   ([\#212](https://github.com/yutannihilation/string2path/issues/212)).
 
+- The dependency Rust crates are no longer bundled in the package.
+  Building from source now requires an internet connection to download
+  the crates.
+
 ## string2path 0.3.1
 
 CRAN release: 2026-04-15
