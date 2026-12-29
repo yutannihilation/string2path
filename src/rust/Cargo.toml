@@ -16,7 +16,7 @@ lto = true
 panic = "abort"
 
 [dependencies]
-savvy = "0.10.0"
+savvy = "0.11.0"
 fontique = "0.8"
 skrifa = "0.42"
 lyon = "1.0"

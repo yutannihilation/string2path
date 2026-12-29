@@ -8,6 +8,9 @@
 * Fix a build failure on Windows with Rust >= 1.100, and a crash on x86_64
   Windows with Rust >= 1.101 and Rtools45.
 
+* Update the savvy framework to 0.11.0, which fixes a bug that values could be
+  garbage-collected while the result is being constructed.
+
 # string2path 0.3.1
 
 * Fix Intel macOS build (#209).

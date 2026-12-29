@@ -324,6 +324,12 @@ License: MIT OR Apache-2.0
 
 ------------------------------
 
+Name:    syn
+Authors: David Tolnay
+License: MIT OR Apache-2.0
+
+------------------------------
+
 Name:    unicode-ident
 Authors: David Tolnay
 License: (MIT OR Apache-2.0) AND Unicode-3.0
