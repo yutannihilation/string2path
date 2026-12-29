@@ -62,14 +62,14 @@ package version 0.3.1.9000,
     foldhash (version 0.2.0):
       Orson Peters
 
-    font-types (version 0.11.2):
+    font-types (version 0.12.7):
 
 
-    fontique (version 0.8.0):
+    fontique (version 0.14.0):
 
 
-    hashbrown (version 0.16.1):
-      Amanieu d'Antras
+    hashbrown (version 0.17.2):
+
 
     i_float (version 1.16.0):
       Nail Sharipov
@@ -117,7 +117,7 @@ package version 0.3.1.9000,
       Andrew Gallant
       bluss
 
-    memmap2 (version 0.9.10):
+    memmap2 (version 0.9.12):
       Dan Burkert
       Yevhenii Reizner
       The Contributors
@@ -125,7 +125,7 @@ package version 0.3.1.9000,
     num-traits (version 0.2.19):
       The Rust Project Developers
 
-    objc2 (version 0.6.4):
+    objc2 (version 0.6.5):
       Mads Marquart
 
     objc2-core-foundation (version 0.3.2):
@@ -140,10 +140,10 @@ package version 0.3.1.9000,
     objc2-foundation (version 0.3.2):
 
 
-    once_cell (version 1.21.3):
+    once_cell (version 1.21.4):
       Aleksey Kladov
 
-    parlance (version 0.1.0):
+    parlance (version 0.1.2):
 
 
     pkg-config (version 0.3.32):
@@ -153,13 +153,10 @@ package version 0.3.1.9000,
       David Tolnay
       Alex Crichton
 
-    quote (version 1.0.40):
+    quote (version 1.0.47):
       David Tolnay
 
-    read-fonts (version 0.37.0):
-
-
-    read-fonts (version 0.39.1):
+    read-fonts (version 0.47.0):
 
 
     roxmltree (version 0.21.1):
@@ -185,17 +182,23 @@ package version 0.3.1.9000,
       Daniel Parks
       Garrett Berg
 
-    skrifa (version 0.42.0):
+    skrifa (version 0.50.0):
 
 
-    smallvec (version 1.15.1):
+    smallvec (version 1.16.7):
       The Servo Project Developers
+
+    stable_deref_trait (version 1.2.1):
+      Robert Grosse
 
     syn (version 2.0.103):
       David Tolnay
 
     syn (version 3.0.12):
       David Tolnay
+
+    synstructure (version 0.14.0):
+      Nika Layzell
 
     unicode-ident (version 1.0.18):
       David Tolnay
@@ -233,7 +236,19 @@ package version 0.3.1.9000,
     windows-threading (version 0.2.1):
 
 
-    yeslogic-fontconfig-sys (version 6.0.0):
+    yeslogic-fontconfig-sys (version 6.0.2):
       Austin Bonander
       The Servo Project Developers
       YesLogic Pty. Ltd.
+
+    yoke (version 0.8.4):
+      Manish Goregaokar
+
+    yoke-derive (version 0.8.4):
+      Manish Goregaokar
+
+    zerofrom (version 0.1.8):
+      The ICU4X Project Developers
+
+    zerofrom-derive (version 0.1.8):
+      Manish Goregaokar

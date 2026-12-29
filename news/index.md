@@ -24,6 +24,9 @@
   differ from the previous versions. The result is still within the
   specified `tolerance`.
 
+- Update the fontique crate to 0.14.0 and the skrifa crate to 0.50.0.
+  Building from source now requires Rust \>= 1.96.
+
 ## string2path 0.3.1
 
 CRAN release: 2026-04-15
