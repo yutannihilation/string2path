@@ -4,6 +4,14 @@
 #   Minimum Supported Rust version (e.g. 1.41.0). If this is specified, errors
 #   when the installed cargo is newer than the requirement.
 
+# Usage:
+#
+#   Rscript tools/configure.R [<Rust target>]
+#
+# The Rust target is what tools/rustarch.R returns. This is used only on Windows
+# (i.e., configure.win needs to specify this).
+
+RUST_TARGET     <- commandArgs(trailingOnly = TRUE)[1]
 SYSINFO_OS      <- tolower(Sys.info()[["sysname"]])
 SYSINFO_MACHINE <- Sys.info()[["machine"]]
 HAS_32BIT_R     <- dir.exists(file.path(R.home(), "bin", "i386"))
@@ -118,8 +126,8 @@ check_cargo <- function() {
       return(invisible(TRUE))
     }
 
-    if (!isTRUE("x86_64-pc-windows-gnu" %in% targets$output)) {
-      msg <- "The required target x86_64-pc-windows-gnu is not installed"
+    if (!isTRUE(RUST_TARGET %in% targets$output)) {
+      msg <- sprintf("The required target %s is not installed", RUST_TARGET)
       stop(errorCondition(msg, class = c("string2path_error_cargo_check", "error")))
     }
   }

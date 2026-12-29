@@ -1,8 +1,14 @@
-# Check the Rust installation, and abort if not available
-"${R_HOME}/bin${R_ARCH_BIN}/Rscript.exe" "./tools/configure.R"
-
 # choose the appropriate target
 TARGET="$("${R_HOME}/bin${R_ARCH_BIN}/Rscript" "tools/rustarch.R")"
+
+ret=$?
+
+if [ $ret -ne 0 ]; then
+  exit $ret
+fi
+
+# Check the Rust installation, and abort if not available
+"${R_HOME}/bin${R_ARCH_BIN}/Rscript.exe" "./tools/configure.R" "${TARGET}"
 
 ret=$?
 
