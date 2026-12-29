@@ -39,15 +39,6 @@ fi
 # Handle webR
 if [ "$(uname)" = "Emscripten" ]; then
   TARGET="wasm32-unknown-emscripten"
-# If it's on CRAN, a package is not allowed to write in any other place than the
-# temporary directory on installation. So, we need to tweak Makevars to make the
-# compilation happen only within the package directory (i.e. `$(PWD)`).
-elif [ "${DEBUG}" != "true" ]; then
-  BEFORE_CARGO_BUILD="${BEFORE_CARGO_BUILD}"' export CARGO_HOME="$(PWD)/.cargo" \&\&'
-  VENDORING="yes"
-  OFFLINE_OPTION="--offline"
-else
-  echo "*** Detected DEBUG=true, do not override CARGO_HOME"
 fi
 
 # Set macOS deployment target for the Rust cc crate.
@@ -82,8 +73,6 @@ fi
 
 sed \
   -e "s|@BEFORE_CARGO_BUILD@|${BEFORE_CARGO_BUILD}|" \
-  -e "s|@VENDORING@|${VENDORING}|" \
-  -e "s|@OFFLINE_OPTION@|${OFFLINE_OPTION}|" \
   -e "s|@TARGET@|${TARGET}|" \
   -e "s|@ADDITIONAL_PKG_LIBS@|${ADDITIONAL_PKG_LIBS}|" \
   src/Makevars.in > src/Makevars

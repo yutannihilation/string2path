@@ -2,6 +2,9 @@
 
 * Support ARM64 Windows (#212).
 
+* The dependency Rust crates are no longer bundled in the package. Building from
+  source now requires an internet connection to download the crates.
+
 # string2path 0.3.1
 
 * Fix Intel macOS build (#209).

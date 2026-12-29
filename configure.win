@@ -21,22 +21,9 @@ echo "using Rust compiler: '$(rustc --version)'"
 BEFORE_CARGO_BUILD="${BEFORE_CARGO_BUILD}"' export CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER="$(CARGO_LINKER)" \&\&'
 BEFORE_CARGO_BUILD="${BEFORE_CARGO_BUILD}"' export LIBRARY_PATH="$${LIBRARY_PATH};$(CURDIR)/$(LIBDIR)/libgcc_mock" \&\&'
 
-# If it's on CRAN, a package is not allowed to write in any other place than the
-# temporary directory on installation. So, we need to tweak Makevars to make the
-# compilation happen only within the package directory (i.e. `$(PWD)`).
-if [ "${DEBUG}" != "true" ]; then
-  BEFORE_CARGO_BUILD="${BEFORE_CARGO_BUILD}"' export CARGO_HOME="$(PWD)/.cargo" \&\&'
-  VENDORING="yes"
-  OFFLINE_OPTION="--offline"
-else
-  echo "*** Detected DEBUG=true, do not override CARGO_HOME"
-fi
-
 sed \
   -e "s|@TARGET@|${TARGET}|" \
   -e "s|@BEFORE_CARGO_BUILD@|${BEFORE_CARGO_BUILD}|" \
-  -e "s|@VENDORING@|${VENDORING}|" \
-  -e "s|@OFFLINE_OPTION@|${OFFLINE_OPTION}|" \
   src/Makevars.win.in > src/Makevars.win
 
 # Uncomment this to debug
